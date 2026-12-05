@@ -1,5 +1,32 @@
 [
   {
+    "name": "IPGeo",
+    "description": "Cross-platform IP geolocation app with multi-provider consensus and interactive maps.",
+    "html_url": "https://github.com/activebook/IPGeo",
+    "stargazers_count": 1,
+    "forks_count": 0,
+    "language": "Dart",
+    "type": "GeoIP App"
+  },
+  {
+    "name": "decider-studio",
+    "description": "Multimodal OpenRouter Decisions & Extractions web app — Vite + Vue 3 frontend with Spacefast Functions backend",
+    "html_url": "https://github.com/activebook/decider-studio",
+    "stargazers_count": 1,
+    "forks_count": 0,
+    "language": "TypeScript",
+    "type": "AI Web App"
+  },
+  {
+    "name": "iploc",
+    "description": "Cross-platform Rust CLI for discovering real exit IPv4/IPv6 addresses, comparing GeoIP providers, and verifying physical location via RDAP, geofeeds, and BGP.",
+    "html_url": "https://github.com/activebook/iploc",
+    "stargazers_count": 1,
+    "forks_count": 0,
+    "language": "Rust",
+    "type": "Rust CLI"
+  },
+  {
     "name": "read-along",
     "description": "ReadAlong is a native macOS reader designed for magazines, newspapers, journals, and books that come with companion narration audio. ",
     "html_url": "https://github.com/activebook/read-along",

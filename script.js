@@ -48,6 +48,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Curated Craftsmanship & Domain Capability Metadata
     const repoCraftsmanship = {
+        'IPGeo': {
+            badge: 'Flutter • Web & Android',
+            highlight: 'Multi-Provider Geo Consensus',
+            icon: 'fa-map-location-dot'
+        },
+        'decider-studio': {
+            badge: 'Vue 3 • Spacefast',
+            highlight: 'Multimodal Decisions & Extractions',
+            icon: 'fa-scale-balanced'
+        },
+        'iploc': {
+            badge: 'Rust • BGP & RDAP',
+            highlight: 'Exit IP & Physical Geo Verifier',
+            icon: 'fa-location-crosshairs'
+        },
         'read-along': {
             badge: 'SwiftUI • PDFKit',
             highlight: 'Synchronized PDF & Audio Reader',
@@ -171,8 +186,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const type = (repo.type || '').toLowerCase();
         const desc = (repo.description || '').toLowerCase();
 
-        const isAI = type.includes('agent') || type.includes('cli') || type.includes('mcp') || type.includes('workstation') ||
-                     name.includes('gllm') || name === 'glance' || name.includes('zenmux') || desc.includes('llm') || desc.includes('model') || desc.includes('copilot') || desc.includes('ai');
+        const isAI = type.includes('agent') || type.includes('cli') || type.includes('mcp') || type.includes('workstation') || type.includes('ai') ||
+                     name.includes('gllm') || name === 'glance' || name.includes('zenmux') || name.includes('decider') || desc.includes('llm') || desc.includes('model') || desc.includes('copilot') || desc.includes('ai') || desc.includes('openrouter');
         
         const isNative = type.includes('macos') || type.includes('native') || type.includes('cv') ||
                          name === 'tranz' || name === 'glance' || name.includes('sakana') || name.includes('wechat');
@@ -183,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         name.includes('speech') || name.includes('tts') || desc.includes('text-to-speech');
 
         const isTools = type.includes('worker') || type.includes('proxy') || type.includes('package') || 
-                        type.includes('learning') || type.includes('android') || name === 'auto-click' || name.includes('tunnel') || name.includes('updater') || name.includes('clash') || name.includes('zenmux');
+                        type.includes('learning') || type.includes('android') || type.includes('geoip') || name === 'auto-click' || name === 'ipgeo' || name === 'iploc' || name.includes('decider') || name.includes('tunnel') || name.includes('updater') || name.includes('clash') || name.includes('zenmux');
 
         return { isAI, isNative, isExtension, isVoice, isTools };
     }

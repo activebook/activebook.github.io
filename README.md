@@ -10,6 +10,15 @@ New worlds to explore
 
 ## Projects description
 
+- IPGeo [IPGeo](https://activebook.github.io/IPGeo/)
+Cross-platform IP geolocation app with multi-provider consensus and interactive maps.
+
+- decider-studio [decider-studio](https://activebook.github.io/decider-studio/)
+Multimodal OpenRouter Decisions & Extractions web app — Vite + Vue 3 frontend with Spacefast Functions backend
+
+- iploc [iploc](https://activebook.github.io/iploc/)
+Cross-platform Rust CLI for discovering real exit IPv4/IPv6 addresses, comparing GeoIP providers, and verifying physical location via RDAP, geofeeds, and BGP.
+
 - read-along [read-along](https://activebook.github.io/read-along/)
 ReadAlong is a native macOS reader designed for magazines, newspapers, journals, and books that come with companion narration audio. 
 

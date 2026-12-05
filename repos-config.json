@@ -1,6 +1,18 @@
 {
   "featuredRepos": [
     {
+      "name": "IPGeo",
+      "type": "GeoIP App"
+    },
+    {
+      "name": "decider-studio",
+      "type": "AI Web App"
+    },
+    {
+      "name": "iploc",
+      "type": "Rust CLI"
+    },
+    {
       "name": "read-along",
       "type": "macOS App"
     },
