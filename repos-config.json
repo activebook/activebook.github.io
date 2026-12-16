@@ -1,6 +1,10 @@
 {
   "featuredRepos": [
     {
+      "name": "yt-spd",
+      "type": "Rust CLI"
+    },
+    {
       "name": "IPGeo",
       "type": "GeoIP App"
     },

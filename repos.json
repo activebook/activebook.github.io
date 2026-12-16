@@ -1,5 +1,14 @@
 [
   {
+    "name": "yt-spd",
+    "description": "Measure real access quality to YouTube: latency, steady throughput, and playback verdict.",
+    "html_url": "https://github.com/activebook/yt-spd",
+    "stargazers_count": 1,
+    "forks_count": 0,
+    "language": "Rust",
+    "type": "Rust CLI"
+  },
+  {
     "name": "IPGeo",
     "description": "Cross-platform IP geolocation app with multi-provider consensus and interactive maps.",
     "html_url": "https://github.com/activebook/IPGeo",

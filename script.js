@@ -48,6 +48,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Curated Craftsmanship & Domain Capability Metadata
     const repoCraftsmanship = {
+        'yt-spd': {
+            badge: 'Rust • YouTube Probe',
+            highlight: 'Latency, Throughput & 4K Verdict',
+            icon: 'fa-gauge-high'
+        },
         'IPGeo': {
             badge: 'Flutter • Web & Android',
             highlight: 'Multi-Provider Geo Consensus',
@@ -198,7 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         name.includes('speech') || name.includes('tts') || desc.includes('text-to-speech');
 
         const isTools = type.includes('worker') || type.includes('proxy') || type.includes('package') || 
-                        type.includes('learning') || type.includes('android') || type.includes('geoip') || name === 'auto-click' || name === 'ipgeo' || name === 'iploc' || name.includes('decider') || name.includes('tunnel') || name.includes('updater') || name.includes('clash') || name.includes('zenmux');
+                        type.includes('learning') || type.includes('android') || type.includes('geoip') || name === 'auto-click' || name === 'ipgeo' || name === 'iploc' || name === 'yt-spd' || name.includes('decider') || name.includes('tunnel') || name.includes('updater') || name.includes('clash') || name.includes('zenmux');
 
         return { isAI, isNative, isExtension, isVoice, isTools };
     }

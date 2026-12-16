@@ -10,6 +10,9 @@ New worlds to explore
 
 ## Projects description
 
+- yt-spd [yt-spd](https://activebook.github.io/yt-spd/)
+Measure real access quality to YouTube: latency, steady throughput, and playback verdict.
+
 - IPGeo [IPGeo](https://activebook.github.io/IPGeo/)
 Cross-platform IP geolocation app with multi-provider consensus and interactive maps.
 
