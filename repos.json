@@ -46,7 +46,7 @@
   },
   {
     "name": "auto-click",
-    "description": "Quiet Android auto-tapper: tap a 3×3 grid cell or exact spot on a timer, with a floating hand controller. No root, works offline, no ads.",
+    "description": "Android auto-clicker & scroller — tap a 3×3 grid or exact spot, or swipe in 4 directions with a floating hand controller. Offline, no root, no ads.",
     "html_url": "https://github.com/activebook/auto-click",
     "stargazers_count": 1,
     "forks_count": 0,

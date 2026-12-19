@@ -26,7 +26,7 @@ Cross-platform Rust CLI for discovering real exit IPv4/IPv6 addresses, comparing
 ReadAlong is a native macOS reader designed for magazines, newspapers, journals, and books that come with companion narration audio. 
 
 - auto-click [auto-click](https://activebook.github.io/auto-click/)
-Quiet Android auto-tapper: tap a 3×3 grid cell or exact spot on a timer, with a floating hand controller. No root, works offline, no ads.
+Android auto-clicker & scroller — tap a 3×3 grid or exact spot, or swipe in 4 directions with a floating hand controller. Offline, no root, no ads.
 
 - zenmux-chat [zenmux-chat](https://activebook.github.io/zenmux-chat/)
 A high-performance, serverless personal AI workstation built on EdgeOne Pages (Global Edition): Modern Minimalist UI + Client-Side Multimodal Parsing Engine + Secure Edge Function Proxy + AI-Native Real-Time Web Search + Native Neural Voice Integration.
