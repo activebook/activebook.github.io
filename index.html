@@ -1,276 +1,212 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ActiveBook | Agora Lab — Software & AI Showcase</title>
-    <meta name="description" content="State-of-the-art showcase of software engineering, agentic AI, macOS native tools, and audio systems by ActiveBook.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/png"
-        href="https://raw.githubusercontent.com/activebook/activebook.github.io/main/images/icon.png">
+  <title>Agora Lab — ActiveBook · Software &amp; AI Systems</title>
+  <meta name="description" content="Agora Lab by ActiveBook (Charles Liu) — 28 independent systems across AI tooling, macOS apps, browser extensions, voice engines, and network utilities. Code unlocks the mind.">
+  <link rel="canonical" href="https://activebook.github.io/">
 
-    <!-- Fonts: Plus Jakarta Sans for headers, Inter for UI, JetBrains Mono for telemetry -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://activebook.github.io/">
+  <meta property="og:site_name" content="Agora Lab">
+  <meta property="og:title" content="Agora Lab — ActiveBook · Software &amp; AI Systems">
+  <meta property="og:description" content="28 independent systems across AI tooling, macOS apps, browser extensions, voice engines, and network utilities.">
+  <meta property="og:image" content="https://activebook.github.io/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Agora Lab — ActiveBook">
+  <meta name="twitter:description" content="Code unlocks the mind — 28 independent systems across AI, macOS, web, voice, and network tooling.">
+  <meta name="twitter:image" content="https://activebook.github.io/images/og.jpg">
 
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <meta name="theme-color" content="#0b0704">
+  <link rel="icon" type="image/png" href="./images/icon.png">
+  <link rel="apple-touch-icon" href="./images/icon.png">
 
-    <!-- Custom Styles -->
-    <link rel="stylesheet" href="style.css?v=17">
+  <!-- Critical assets -->
+  <link rel="preload" as="image" href="./images/hero.jpg" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="./fonts/InstrumentSerif-Regular.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="./fonts/Inter-latin.woff2" crossorigin>
+
+  <!-- Apply saved theme before first paint -->
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='dark'?'dark':'light'}catch(e){}</script>
+
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
 </head>
 
-<body>
-    <!-- Ambient Background Lighting Orbs -->
-    <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
-    <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
-    <div class="ambient-glow ambient-glow-3" aria-hidden="true"></div>
+<body id="top">
+  <div class="page">
 
-    <!-- Floating Frosted Glass Header -->
-    <header class="navbar-wrapper">
-        <nav class="navbar glass-card" aria-label="Main Navigation">
-            <a href="#" class="brand-link" aria-label="ActiveBook Agora Lab Home">
-                <div class="brand-avatar">
-                    <img src="./images/icon.png" alt="ActiveBook Logo" class="brand-logo" onerror="this.style.display='none';">
-                </div>
-                <div class="brand-meta">
-                    <span class="brand-name">Agora Lab</span>
-                    <span class="brand-tag">v2.0</span>
-                </div>
-            </a>
+    <!-- ══════════════════════ HERO ══════════════════════ -->
+    <header class="hero">
+      <img class="hero__img" src="./images/hero.jpg" alt="" width="2400" height="1600" fetchpriority="high" decoding="async">
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="hero__halo" aria-hidden="true"></div>
 
-            <div class="nav-actions">
-                <a href="https://github.com/activebook" class="btn btn-glass btn-github" target="_blank" rel="noopener noreferrer" aria-label="View ActiveBook on GitHub">
-                    <i class="fab fa-github"></i>
-                    <span class="btn-text">GitHub</span>
-                </a>
-                <button id="theme-toggle" class="btn btn-icon theme-toggle-btn" aria-label="Toggle Color Theme" title="Toggle light/dark theme">
-                    <i class="fas fa-sun theme-icon-sun"></i>
-                    <i class="fas fa-moon theme-icon-moon"></i>
-                </button>
-            </div>
-        </nav>
+      <!-- Top bar: brand mark + theme toggle only — intentionally no navigation links -->
+      <div class="topbar">
+        <div class="brand">
+          <img class="brand__mark" src="./images/icon.png" alt="" width="26" height="26">
+          <span class="brand__name">Agora Lab</span>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <svg class="i-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+          </svg>
+          <svg class="i-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="hero__copy">
+        <p class="hero__eyebrow">
+          <span class="rule" aria-hidden="true"></span>
+          <span class="hero__eyebrow-item">Continuous innovation</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span class="hero__eyebrow-item">Systems engineering</span>
+          <span class="rule" aria-hidden="true"></span>
+        </p>
+        <h1 class="hero__title">Agora <em>Lab</em></h1>
+        <p class="hero__tagline">
+          <span>Code unlocks the mind</span>
+          <i aria-hidden="true"></i>
+          <span>Granting access to freedom</span>
+          <i aria-hidden="true"></i>
+          <span>New worlds to explore</span>
+        </p>
+        <a class="hero__cta" id="cta" href="#projects">
+          Explore the lab
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14" />
+            <path d="m19 12-7 7-7-7" />
+          </svg>
+        </a>
+      </div>
     </header>
 
-    <main class="site-main">
-        <!-- Hero Section -->
-        <section class="hero-section">
-            <div class="hero-badge-container">
-                <div class="hero-badge">
-                    <span class="status-indicator">
-                        <span class="status-ping"></span>
-                        <span class="status-dot"></span>
-                    </span>
-                    <span>Continuous Innovation & Systems Engineering</span>
-                </div>
-            </div>
+    <!-- ══════════════════════ PROJECT RAIL ══════════════════════ -->
+    <main class="band" id="projects">
+      <div class="band__head">
+        <div class="band__title">
+          <h2>Projects</h2>
+          <p class="band__meta">
+            <b id="meta-count">28</b> systems
+            <span aria-hidden="true">·</span> <b id="meta-langs">9</b> languages
+            <span aria-hidden="true">·</span> built in the open
+          </p>
+        </div>
+        <div class="band__nav">
+          <span class="counter" aria-hidden="true"><b id="counter-current">01</b> / <span id="counter-total">28</span></span>
+          <button class="arrow" id="rail-prev" type="button" aria-label="Scroll projects left" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5" />
+              <path d="m12 19-7-7 7-7" />
+            </svg>
+          </button>
+          <button class="arrow arrow--solid" id="rail-next" type="button" aria-label="Scroll projects right" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
 
-            <h1 class="hero-title">
-                My <span class="gradient-text">Agora Lab</span>
-            </h1>
+      <div class="rail-wrap" id="rail-wrap">
+        <ul class="rail" id="rail" tabindex="0" aria-label="Projects — scroll horizontally">
+          <!-- Skeleton placeholders, replaced once repos.json loads -->
+          <li class="card card--skeleton" aria-hidden="true">
+            <div class="skel skel--thumb"></div>
+            <div class="skel skel--line"></div>
+            <div class="skel skel--line skel--short"></div>
+          </li>
+          <li class="card card--skeleton" aria-hidden="true">
+            <div class="skel skel--thumb"></div>
+            <div class="skel skel--line"></div>
+            <div class="skel skel--line skel--short"></div>
+          </li>
+          <li class="card card--skeleton" aria-hidden="true">
+            <div class="skel skel--thumb"></div>
+            <div class="skel skel--line"></div>
+            <div class="skel skel--line skel--short"></div>
+          </li>
+          <li class="card card--skeleton" aria-hidden="true">
+            <div class="skel skel--thumb"></div>
+            <div class="skel skel--line"></div>
+            <div class="skel skel--line skel--short"></div>
+          </li>
+        </ul>
+        <div class="rail-fade rail-fade--left" aria-hidden="true"></div>
+        <div class="rail-fade rail-fade--right" aria-hidden="true"></div>
+      </div>
 
-            <p class="hero-subtitle">
-                Code unlocks the mind <span class="bullet-sep">•</span> Granting access to freedom <span class="bullet-sep">•</span> New worlds to explore
-            </p>
+      <div class="rail-error" id="rail-error" hidden>
+        <p>Couldn't load the project list right now.</p>
+        <button class="rail-error__retry" id="rail-retry" type="button">Try again</button>
+        <a class="rail-error__link" href="https://github.com/activebook" target="_blank" rel="noopener noreferrer">or browse on GitHub ↗</a>
+      </div>
 
-            <!-- Dynamic Telemetry KPI Banner -->
-            <div class="kpi-banner glass-card" id="kpi-banner">
-                <div class="kpi-item">
-                    <span class="kpi-val" id="kpi-projects-count">28</span>
-                    <span class="kpi-lbl"><i class="fas fa-cubes text-indigo"></i> Active Systems</span>
-                </div>
-                <div class="kpi-divider"></div>
-                <div class="kpi-item">
-                    <span class="kpi-val" id="kpi-domains-count">6</span>
-                    <span class="kpi-lbl"><i class="fas fa-microchip text-purple"></i> Core Domains</span>
-                </div>
-                <div class="kpi-divider"></div>
-                <div class="kpi-item">
-                    <span class="kpi-val" id="kpi-langs-count">9</span>
-                    <span class="kpi-lbl"><i class="fas fa-code text-cyan"></i> Polyglot Stacks</span>
-                </div>
-                <div class="kpi-divider"></div>
-                <div class="kpi-item">
-                    <span class="kpi-val" id="kpi-license-count">100%</span>
-                    <span class="kpi-lbl"><i class="fas fa-bolt text-emerald"></i> Open Source</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- Interactive Filter & Search Controls -->
-        <section class="controls-section">
-            <div class="controls-wrapper glass-card">
-                <!-- Search Box -->
-                <div class="search-box-wrapper">
-                    <i class="fas fa-search search-icon" aria-hidden="true"></i>
-                    <input type="text" id="project-search" class="search-input" placeholder="Search by name, tech stack, keyword..." aria-label="Search projects">
-                    <button id="search-clear-btn" class="search-clear-btn" aria-label="Clear search" style="display: none;">
-                        <i class="fas fa-times"></i>
-                    </button>
-                </div>
-
-                <!-- Category Filter Chips -->
-                <div class="filter-chips-container" id="filter-chips-container" role="tablist" aria-label="Project category filters">
-                    <button class="filter-chip active" data-filter="all" role="tab" aria-selected="true">
-                        <i class="fas fa-border-all"></i> All <span class="chip-count" id="count-all">28</span>
-                    </button>
-                    <button class="filter-chip" data-filter="ai-agent" role="tab" aria-selected="false">
-                        <i class="fas fa-robot"></i> AI & CLI <span class="chip-count" id="count-ai">--</span>
-                    </button>
-                    <button class="filter-chip" data-filter="macos-native" role="tab" aria-selected="false">
-                        <i class="fab fa-apple"></i> macOS & Native <span class="chip-count" id="count-native">--</span>
-                    </button>
-                    <button class="filter-chip" data-filter="extensions" role="tab" aria-selected="false">
-                        <i class="fas fa-puzzle-piece"></i> Extensions <span class="chip-count" id="count-ext">--</span>
-                    </button>
-                    <button class="filter-chip" data-filter="voice-audio" role="tab" aria-selected="false">
-                        <i class="fas fa-waveform-lines"></i> Voice & TTS <span class="chip-count" id="count-voice">--</span>
-                    </button>
-                    <button class="filter-chip" data-filter="tools-edge" role="tab" aria-selected="false">
-                        <i class="fas fa-bolt"></i> Tools & Cloud <span class="chip-count" id="count-tools">--</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Results Summary Strip -->
-            <div class="results-meta-bar">
-                <span id="results-count-text" class="results-count-text">Showing 28 projects</span>
-                <div class="sort-wrapper">
-                    <label for="project-sort" class="sort-label"><i class="fas fa-arrow-down-short-wide"></i> Sort:</label>
-                    <select id="project-sort" class="sort-select" aria-label="Sort projects">
-                        <option value="featured">Featured Order</option>
-                        <option value="name">Alphabetical (A-Z)</option>
-                        <option value="language">By Language</option>
-                    </select>
-                </div>
-            </div>
-        </section>
-
-        <!-- Project Showcase Grid -->
-        <section class="projects-section">
-            <div id="project-list-container" class="project-grid">
-                <!-- High-Fidelity Glassmorphic Skeletons for Initial Load -->
-                <div class="project-card-skeleton glass-card">
-                    <div class="skeleton-shimmer skeleton-media"></div>
-                    <div class="skeleton-body">
-                        <div class="skeleton-badges">
-                            <div class="skeleton-shimmer skeleton-pill"></div>
-                            <div class="skeleton-shimmer skeleton-pill"></div>
-                        </div>
-                        <div class="skeleton-shimmer skeleton-title"></div>
-                        <div class="skeleton-shimmer skeleton-line"></div>
-                        <div class="skeleton-shimmer skeleton-line short"></div>
-                    </div>
-                </div>
-                <div class="project-card-skeleton glass-card">
-                    <div class="skeleton-shimmer skeleton-media"></div>
-                    <div class="skeleton-body">
-                        <div class="skeleton-badges">
-                            <div class="skeleton-shimmer skeleton-pill"></div>
-                            <div class="skeleton-shimmer skeleton-pill"></div>
-                        </div>
-                        <div class="skeleton-shimmer skeleton-title"></div>
-                        <div class="skeleton-shimmer skeleton-line"></div>
-                        <div class="skeleton-shimmer skeleton-line short"></div>
-                    </div>
-                </div>
-                <div class="project-card-skeleton glass-card">
-                    <div class="skeleton-shimmer skeleton-media"></div>
-                    <div class="skeleton-body">
-                        <div class="skeleton-badges">
-                            <div class="skeleton-shimmer skeleton-pill"></div>
-                            <div class="skeleton-shimmer skeleton-pill"></div>
-                        </div>
-                        <div class="skeleton-shimmer skeleton-title"></div>
-                        <div class="skeleton-shimmer skeleton-line"></div>
-                        <div class="skeleton-shimmer skeleton-line short"></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Empty State Container -->
-            <div id="empty-state" class="empty-state glass-card" style="display: none;">
-                <div class="empty-icon"><i class="fas fa-compass"></i></div>
-                <h3 class="empty-title">No matching projects found</h3>
-                <p class="empty-subtitle">Try adjusting your search keywords or switching category filters.</p>
-                <button id="reset-filters-btn" class="btn btn-glass">Reset All Filters</button>
-            </div>
-        </section>
+      <noscript>
+        <p class="noscript">JavaScript is off, so the project rail can't load — browse everything at <a href="https://github.com/activebook">github.com/activebook</a>.</p>
+      </noscript>
     </main>
 
-    <!-- Refined Footer -->
-    <footer class="site-footer">
-        <div class="footer-content glass-card">
-            <div class="footer-top">
-                <div class="footer-brand">
-                    <span class="footer-title">ActiveBook Agora Lab</span>
-                    <p class="footer-desc">Crafting thoughtful software, AI tools, and resilient systems.</p>
-                </div>
-                <div class="footer-socials">
-                    <a href="https://github.com/activebook" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
-                        <i class="fab fa-github"></i>
-                    </a>
-                </div>
-            </div>
-            <div class="footer-divider"></div>
-            <div class="footer-bottom">
-                <p class="copyright">© <span id="current-year">2026</span> ActiveBook.</p>
-                <div class="footer-badge author-badge">
-                    <span class="author-avatar"><i class="fas fa-terminal"></i></span>
-                    <span>Crafted by <strong class="author-name">Charles Liu</strong></span>
-                </div>
-            </div>
-        </div>
+    <footer class="footer">
+      <p>© <span id="year">2026</span> Agora Lab — crafted by <strong>Charles Liu</strong></p>
+      <a href="https://github.com/activebook" target="_blank" rel="noopener noreferrer">github.com/activebook <span aria-hidden="true">↗</span></a>
     </footer>
+  </div>
 
-    <!-- Glassmorphic Private Repository Access Modal -->
-    <div id="private-repo-modal" class="private-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
-        <div class="private-modal-card glass-card">
-            <button id="modal-close-btn" class="modal-close-icon" aria-label="Close dialog">
-                <i class="fas fa-times"></i>
-            </button>
-            
-            <div class="modal-header-section">
-                <div class="modal-lock-orb">
-                    <i class="fas fa-lock lock-main-icon"></i>
-                    <div class="lock-glow-ring" aria-hidden="true"></div>
-                </div>
-                <div class="modal-repo-avatar-wrap">
-                    <img id="modal-repo-icon" src="./images/icon.png" alt="Repository Icon" class="modal-repo-avatar">
-                </div>
-                <h3 id="modal-title" class="modal-headline">Private Engineering System</h3>
-                <span class="modal-repo-badge" id="modal-repo-name">zenmux-chat</span>
-            </div>
+  <!-- ══════════════════════ PRIVATE REPO DIALOG ══════════════════════ -->
+  <dialog class="modal" id="private-dialog" aria-labelledby="dialog-title">
+    <div class="modal__body">
+      <form method="dialog" class="modal__close-form">
+        <button class="modal__close" type="submit" aria-label="Close dialog">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </form>
 
-            <div class="modal-body-section">
-                <p class="modal-explanation">
-                    This repository is currently maintained as an <strong>internal proprietary codebase</strong>. Source access is restricted to authorized contributors.
-                </p>
-                <div class="modal-details-card">
-                    <i class="fas fa-quote-left quote-icon" aria-hidden="true"></i>
-                    <p id="modal-repo-desc" class="modal-repo-quote"></p>
-                </div>
+      <div class="modal__top">
+        <img class="modal__icon" id="dialog-icon" src="./images/icon.png" alt="" width="44" height="44">
+        <span class="modal__badge">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="11" width="14" height="10" rx="2" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+          </svg>
+          Private system
+        </span>
+      </div>
 
-                <div class="modal-telemetry-tags">
-                    <span class="modal-tag"><i class="fas fa-shield-halved text-amber"></i> Internal System</span>
-                    <span class="modal-tag"><i class="fas fa-bolt text-indigo"></i> EdgeOne Pages</span>
-                    <span class="modal-tag"><i class="fas fa-code-commit text-cyan"></i> Active Development</span>
-                </div>
-            </div>
+      <h3 class="modal__title" id="dialog-title">Private engineering system</h3>
+      <p class="modal__name" id="dialog-name"></p>
+      <p class="modal__desc" id="dialog-desc"></p>
+      <p class="modal__note">This repository is maintained as an internal proprietary codebase. Source access is restricted to authorized contributors.</p>
 
-            <div class="modal-actions-row">
-                <button id="modal-dismiss-btn" class="btn btn-primary-gradient modal-action-btn">
-                    <i class="fas fa-compass"></i> Explore Lab Showcase
-                </button>
-            </div>
-        </div>
+      <form method="dialog" class="modal__actions">
+        <button class="modal__ok" type="submit">Back to the lab</button>
+      </form>
     </div>
+  </dialog>
 
-    <!-- Application Script -->
-    <script src="script.js?v=20"></script>
+  <!-- Reusable bits -->
+  <template id="tpl-lock">
+    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+    </svg>
+  </template>
+  <template id="tpl-external">
+    <span class="sr-only"> (opens on GitHub in a new tab)</span>
+  </template>
 </body>
 
 </html>
