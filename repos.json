@@ -1,5 +1,14 @@
 [
   {
+    "name": "warpq",
+    "description": "Local Cloudflare WARP MASQUE keygen, enrollment, and multi-client config exporter CLI",
+    "html_url": "https://github.com/activebook/warpq",
+    "stargazers_count": 1,
+    "forks_count": 0,
+    "language": "Go",
+    "type": "Go CLI"
+  },
+  {
     "name": "yt-spd",
     "description": "Measure real access quality to YouTube: latency, steady throughput, and playback verdict.",
     "html_url": "https://github.com/activebook/yt-spd",

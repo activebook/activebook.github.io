@@ -1,6 +1,10 @@
 {
   "featuredRepos": [
     {
+      "name": "warpq",
+      "type": "Go CLI"
+    },
+    {
       "name": "yt-spd",
       "type": "Rust CLI"
     },

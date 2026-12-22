@@ -10,6 +10,9 @@ New worlds to explore
 
 ## Projects description
 
+- warpq [warpq](https://activebook.github.io/warpq/)
+Local Cloudflare WARP MASQUE keygen, enrollment, and multi-client config exporter CLI
+
 - yt-spd [yt-spd](https://activebook.github.io/yt-spd/)
 Measure real access quality to YouTube: latency, steady throughput, and playback verdict.
 
