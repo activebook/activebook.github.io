@@ -1,5 +1,14 @@
 [
   {
+    "name": "pinword",
+    "description": "Local-first Chrome extension that pins interactive vocabulary cards onto web images, screenshots, local photos, and video frames.",
+    "html_url": "https://github.com/activebook/pinword",
+    "stargazers_count": 1,
+    "forks_count": 0,
+    "language": "TypeScript",
+    "type": "Chrome Extension"
+  },
+  {
     "name": "warpq",
     "description": "Local Cloudflare WARP MASQUE keygen, enrollment, and multi-client config exporter CLI",
     "html_url": "https://github.com/activebook/warpq",

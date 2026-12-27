@@ -10,6 +10,9 @@ New worlds to explore
 
 ## Projects description
 
+- pinword [pinword](https://activebook.github.io/pinword/)
+Local-first Chrome extension that pins interactive vocabulary cards onto web images, screenshots, local photos, and video frames.
+
 - warpq [warpq](https://activebook.github.io/warpq/)
 Local Cloudflare WARP MASQUE keygen, enrollment, and multi-client config exporter CLI
 
