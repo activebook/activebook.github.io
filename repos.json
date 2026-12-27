@@ -12,7 +12,7 @@
     "name": "yt-spd",
     "description": "Measure real access quality to YouTube: latency, steady throughput, and playback verdict.",
     "html_url": "https://github.com/activebook/yt-spd",
-    "stargazers_count": 1,
+    "stargazers_count": 2,
     "forks_count": 0,
     "language": "Rust",
     "type": "Rust CLI"
