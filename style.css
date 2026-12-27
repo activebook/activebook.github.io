@@ -151,14 +151,38 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   4. Page frame
+   4. Page frame — fixed stage over a scroll track
+   The document scrolls a tall invisible track; the stage stays pinned and
+   script.js maps scrollY to the zoom / pan choreography.
    -------------------------------------------------------------------------- */
+html {
+  scrollbar-width: none;          /* cinematic: hide the native scrollbar */
+  overscroll-behavior-y: none;
+}
+html::-webkit-scrollbar { display: none; }
+
+html.is-locked { overflow: hidden; }  /* while the private dialog is open */
+
 .page {
-  min-height: 100vh;
-  min-height: 100svh;
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100svh;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+  background: var(--paper);
 }
+
+.scroll-space {
+  width: 1px;
+  height: 100vh;                  /* resized by JS once data is ready */
+  pointer-events: none;
+}
+
+.hero,
+.band,
+.footer { will-change: transform, opacity; }
 
 /* --------------------------------------------------------------------------
    5. Hero
@@ -166,7 +190,7 @@ button {
 .hero {
   position: relative;
   flex: 1 1 auto;
-  min-height: 460px;
+  min-height: 320px;
   max-height: 920px;
   overflow: hidden;
   isolation: isolate;
@@ -527,8 +551,10 @@ button {
   background: linear-gradient(270deg, var(--fade-0) 0%, var(--fade-1) 68%, var(--fade-solid) 100%);
 }
 
-.rail-wrap.has-next .rail-fade--right { opacity: 1; }
-.rail-wrap.has-prev .rail-fade--left { opacity: 1; }
+.rail-wrap.has-next .rail-fade--right,
+.panorama-wrap.has-next .rail-fade--right { opacity: 1; }
+.rail-wrap.has-prev .rail-fade--left,
+.panorama-wrap.has-prev .rail-fade--left { opacity: 1; }
 
 /* Cards */
 .card {
@@ -728,6 +754,213 @@ button.card__link { cursor: pointer; }
 .footer a:hover { color: var(--ink); }
 
 /* --------------------------------------------------------------------------
+   7.5 Full-screen project panel (scroll-driven zoom target)
+   -------------------------------------------------------------------------- */
+.panel {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  opacity: 0;
+  transform: scale(.82);
+  transform-origin: 50% 62%;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: background-color .3s ease, color .3s ease;
+}
+
+.panel.is-active { pointer-events: auto; }
+
+.panel__head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 26px var(--pad) 6px;
+}
+
+.panel__title {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  min-width: 0;
+}
+
+.panel__title h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(34px, 3.4vw, 46px);
+  line-height: 1;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+
+.panel__meta {
+  font-size: 13px;
+  letter-spacing: .015em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.panel__meta b { color: var(--ink-soft); font-weight: 600; }
+
+.panel__nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.theme-toggle--flat {
+  border-color: var(--hair);
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: var(--ink);
+}
+
+.theme-toggle--flat:hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  border-color: var(--ink);
+}
+
+.panel__close {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--hair);
+  color: var(--muted);
+  margin-left: 6px;
+  transition: color .2s ease, border-color .2s ease, transform .15s ease;
+}
+
+.panel__close:hover { color: var(--ink); border-color: var(--ink); }
+.panel__close:active { transform: scale(.94); }
+
+/* Panorama track */
+.panorama-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: pan-y;            /* vertical touch scroll stays native */
+}
+
+.panorama {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(24px, 2.6vw, 44px);
+  width: max-content;
+  height: 100%;
+  padding: 20px var(--pad) 10px;
+  will-change: transform;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.panorama.is-dragging { cursor: grabbing; }
+.panorama.is-dragging .card__link { pointer-events: none; }
+
+/* Large cards */
+.card--lg { width: min(76vw, 880px); }
+
+.card--lg .thumb {
+  aspect-ratio: auto;
+  height: min(56vh, 540px);
+  height: min(56svh, 540px);
+  border-radius: 18px;
+}
+
+.card--lg .thumb img {
+  object-fit: contain;            /* show the whole screenshot, gallery-style */
+  object-position: center;
+}
+
+.card--lg .card__row { margin-top: 16px; }
+
+.card--lg .card__name {
+  font-size: clamp(20px, 1.9vw, 26px);
+  font-weight: 650;
+  letter-spacing: -.015em;
+}
+
+.card--lg .card__lang { font-size: 13px; gap: 7px; }
+.card--lg .card__lang i { width: 8px; height: 8px; }
+
+.card__tags {
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.card__tags .stars {
+  color: var(--muted);
+  letter-spacing: .06em;
+}
+
+.card--lg .card__desc {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.55;
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+  max-width: 64ch;
+}
+
+.card--lg .thumb__chip {
+  top: 14px;
+  left: 14px;
+  font-size: 10.5px;
+  padding: 6px 12px;
+}
+
+/* Panel foot: hint + pan progress */
+.panel__foot {
+  flex: 0 0 auto;
+  padding: 8px var(--pad) 0;
+}
+
+.panel__hint {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: .85;
+  transition: opacity .5s ease;
+  padding-bottom: 10px;
+}
+
+.panel__hint.is-hidden { opacity: 0; }
+
+.panel__progress {
+  height: 2px;
+  margin: 0 calc(-1 * var(--pad));
+  background: var(--hair);
+}
+
+.panel__progress i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
    8. Private-project dialog
    -------------------------------------------------------------------------- */
 .modal {
@@ -857,10 +1090,9 @@ button.card__link { cursor: pointer; }
 
 @media (max-width: 760px) {
   .hero {
-    flex: 0 0 auto;
-    height: clamp(480px, 66vh, 640px);
-    height: clamp(480px, 66svh, 640px);
-    min-height: 0;
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 300px;
     max-height: none;
   }
 
@@ -895,9 +1127,46 @@ button.card__link { cursor: pointer; }
   .footer {
     flex-direction: column;
     align-items: flex-start;
-    padding: 12px 20px 16px;
+    padding: 10px 20px 12px;
     font-size: 11px;
   }
+
+  /* Panel — compact */
+  .panel__head { padding: 16px 20px 4px; align-items: center; }
+  .panel__title { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .panel__title h2 { font-size: 29px; }
+  .panel__meta { font-size: 11px; }
+  .panel__nav { gap: 7px; }
+  .panel__nav .counter { display: none; }
+  .panel__close { width: 34px; height: 34px; margin-left: 2px; }
+  .theme-toggle--flat { width: 34px; height: 34px; }
+  .panorama { padding: 14px 20px 8px; gap: 18px; cursor: default; }
+  .card--lg { width: 86vw; }
+  .card--lg .thumb { height: auto; aspect-ratio: 8 / 5; border-radius: 14px; }
+  .card--lg .card__name { font-size: 19px; }
+  .card--lg .card__desc { font-size: 13.5px; }
+  .panel__hint { font-size: 9.5px; letter-spacing: .12em; }
+  .panel__hint-esc { display: none; }
+}
+
+/* Short viewports: keep the pinned stage fitting without clipping */
+@media (max-height: 820px) and (min-width: 761px) {
+  .hero__title { font-size: clamp(64px, 9vw, 124px); }
+  .hero__tagline { margin-top: 10px; }
+  .hero__cta { margin-top: 18px; }
+  .hero__copy { padding-top: 70px; }
+  .card--lg .thumb { height: min(50vh, 460px); }
+}
+
+@media (max-width: 760px) and (max-height: 760px) {
+  .hero__tagline { display: none; }
+  .hero__title { font-size: clamp(54px, 14vw, 84px); }
+  .hero__copy { padding: 60px 20px 12px; }
+  .hero__cta { margin-top: 16px; }
+  .hero { min-height: 240px; }
+  .band { padding-top: 16px; padding-bottom: 10px; }
+  .rail { padding-top: 12px; }
+  .footer { padding: 8px 20px 10px; }
 }
 
 @media (max-width: 560px) {

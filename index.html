@@ -162,7 +162,68 @@
       <p>© <span id="year">2026</span> Agora Lab — crafted by <strong>Charles Liu</strong></p>
       <a href="https://github.com/activebook" target="_blank" rel="noopener noreferrer">github.com/activebook <span aria-hidden="true">↗</span></a>
     </footer>
+
+    <!-- ══════════════════════ FULL-SCREEN PROJECT PANEL ══════════════════════
+         Revealed by the scroll-driven zoom: the rail grows into this panel.
+         Vertical scroll pans the large cards left → right. -->
+    <section class="panel" id="panel" aria-label="Projects — full-screen browser" aria-hidden="true" tabindex="-1" inert>
+      <div class="panel__head">
+        <div class="panel__title">
+          <h2>Projects</h2>
+          <p class="panel__meta">
+            <b id="panel-count">29</b> systems
+            <span aria-hidden="true">·</span> <b id="panel-langs">9</b> languages
+            <span aria-hidden="true">·</span> built in the open
+          </p>
+        </div>
+        <div class="panel__nav">
+          <span class="counter" aria-hidden="true"><b id="panel-current">01</b> / <span id="panel-total">29</span></span>
+          <button class="arrow" id="panel-prev" type="button" aria-label="Previous project" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5" />
+              <path d="m12 19-7-7 7-7" />
+            </svg>
+          </button>
+          <button class="arrow arrow--solid" id="panel-next" type="button" aria-label="Next project" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+          <button class="theme-toggle theme-toggle--flat" id="panel-theme" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+            <svg class="i-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+            </svg>
+            <svg class="i-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
+          <button class="panel__close" id="panel-close" type="button" aria-label="Close full-screen view (Esc)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="panorama-wrap" id="panorama-wrap">
+        <ul class="panorama" id="panorama" aria-label="Projects — large previews, scroll to browse"></ul>
+        <div class="rail-fade rail-fade--left" aria-hidden="true"></div>
+        <div class="rail-fade rail-fade--right" aria-hidden="true"></div>
+      </div>
+
+      <div class="panel__foot">
+        <p class="panel__hint" id="panel-hint">Scroll to browse<span class="panel__hint-esc"> · Esc to exit</span></p>
+        <div class="panel__progress" aria-hidden="true"><i id="panel-bar"></i></div>
+      </div>
+    </section>
   </div>
+
+  <!-- Scroll track: gives the page real scroll length; the fixed stage above
+       maps scrollY → zoom progress → horizontal pan. Native scroll stays in
+       charge, so the whole choreography is reversible. -->
+  <div class="scroll-space" id="scroll-space" aria-hidden="true"></div>
 
   <!-- ══════════════════════ PRIVATE REPO DIALOG ══════════════════════ -->
   <dialog class="modal" id="private-dialog" aria-labelledby="dialog-title">
