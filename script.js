@@ -393,6 +393,8 @@
   /* ------------------------------------------------------------------------
      Scroll-driven choreography: zoom (rail → panel) then horizontal pan
      ------------------------------------------------------------------------ */
+  const ZOOM_VH = 1.8; // zoom phase length, in viewport heights (higher = slower)
+
   let vh = 0;          // viewport height
   let Z = 0;           // scroll length of the zoom phase
   let PAN = 0;         // scroll length of the pan phase (1px scroll = 1px pan)
@@ -410,7 +412,7 @@
 
   function measure() {
     vh = window.innerHeight;
-    Z = Math.round(vh * 0.9);
+    Z = Math.round(vh * ZOOM_VH);
     overflow = pano ? Math.max(0, pano.scrollWidth - window.innerWidth) : 0;
     PAN = overflow;
     if (space) {
